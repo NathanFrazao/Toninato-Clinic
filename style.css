@@ -114,6 +114,7 @@ body {
     font-weight: 700;
     letter-spacing: 2.2px;
     line-height: 1;
+    transition: color 180ms ease;
 }
 
 .nav a::after {
@@ -124,6 +125,16 @@ body {
     bottom: -8px;
     height: 1px;
     background: var(--white);
+}
+
+@media (hover: hover) {
+    .nav a:hover {
+        color: #c5a467;
+    }
+
+    .nav a:hover::after {
+        background: #c5a467;
+    }
 }
 
 .has-arrow {
@@ -181,15 +192,12 @@ body {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3.4px;
-    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+    transition: transform 180ms ease;
 }
 
 .hero-button:hover,
 .doctor-button:hover {
-    color: var(--ink);
-    background: #ffffff;
-    border-color: #ffffff;
-    transform: translateY(-2px);
+    transform: translateX(3px);
 }
 
 .menu-toggle {
@@ -347,16 +355,18 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #9c7137;
+    padding: 8px 12px;
+    border-radius: 2px;
+    color: #ffffff;
+    background-color: #c5a467;
     font-family: "DM Sans", Arial, sans-serif;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    transition: color 180ms ease, transform 180ms ease;
+    transition: transform 180ms ease;
 }
 
 .results-instagram-link:hover {
-    color: #203f56;
     transform: translateX(3px);
 }
 
@@ -437,21 +447,6 @@ body {
     line-height: 1.8;
 }
 
-.doctor-more-link {
-    display: flex;
-    width: fit-content;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-    color: #9c7137;
-    font-family: "DM Sans", Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 180ms ease;
-}
-
-.doctor-more-link span,
 .bio-back-link span {
     width: 8px;
     height: 8px;
@@ -460,14 +455,6 @@ body {
     border-right: 1.5px solid currentColor;
     transform: rotate(45deg);
     transition: transform 180ms ease;
-}
-
-.doctor-more-link:hover {
-    color: #203f56;
-}
-
-.doctor-more-link:hover span {
-    transform: translateX(3px) rotate(45deg);
 }
 
 .doctor-image-frame {
@@ -797,11 +784,6 @@ body {
     border-top: 1px solid currentColor;
     border-right: 1px solid currentColor;
     transform: rotate(45deg);
-    transition: transform 180ms ease;
-}
-
-.closing-cta-button:hover .closing-cta-arrow {
-    transform: translateX(3px) rotate(45deg);
 }
 
 .reviews-controls {
@@ -820,7 +802,7 @@ body {
     color: #203f56;
     background: transparent;
     cursor: pointer;
-    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+    transition: transform 180ms ease;
 }
 
 .reviews-arrow span {
@@ -839,9 +821,11 @@ body {
 }
 
 .reviews-arrow:hover:not(:disabled) {
-    border-color: #c5a467;
-    color: #ffffff;
-    background: #c5a467;
+    transform: translateX(3px);
+}
+
+.reviews-arrow-prev:hover:not(:disabled) {
+    transform: translateX(-3px);
 }
 
 .reviews-arrow:disabled {
