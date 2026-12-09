@@ -944,6 +944,8 @@ body {
     font-size: 14px;
     font-style: normal;
     line-height: 1.7;
+    text-decoration: none;
+    -webkit-touch-callout: none;
 }
 
 .footer-online {
