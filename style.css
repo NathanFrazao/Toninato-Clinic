@@ -16,6 +16,10 @@ body {
     min-height: 100%;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -116,15 +120,10 @@ body {
     content: "";
     position: absolute;
     left: 0;
-    right: 100%;
+    right: 0;
     bottom: -8px;
     height: 1px;
     background: var(--white);
-    transition: right 180ms ease;
-}
-
-.nav a:hover::after {
-    right: 0;
 }
 
 .has-arrow {
@@ -436,6 +435,39 @@ body {
     font-family: "DM Sans", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.8;
+}
+
+.doctor-more-link {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: #9c7137;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.doctor-more-link span,
+.bio-back-link span {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.doctor-more-link:hover {
+    color: #203f56;
+}
+
+.doctor-more-link:hover span {
+    transform: translateX(3px) rotate(45deg);
 }
 
 .doctor-image-frame {
@@ -823,7 +855,7 @@ body {
     overflow: hidden;
     color: rgba(255, 255, 255, 0.9);
     border-top: 1px solid rgba(197, 164, 103, 0.55);
-    background: linear-gradient(120deg, #81745d, #8a7d66 54%, #796b54);
+    background: linear-gradient(120deg, #5f513f, #6d5d46 54%, #584a38);
 }
 
 .site-footer::before {
@@ -885,6 +917,7 @@ body {
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 1.2px;
+    text-shadow: 0 1px 3px rgba(32, 63, 86, 0.3);
 }
 
 .footer-brand-subtitle {
@@ -1001,6 +1034,164 @@ body {
     }
 }
 
+.bio-page {
+    min-height: 100vh;
+    color: #56647a;
+    background: #f5f1eb;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.bio-header {
+    min-height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px max(24px, calc((100% - 1120px) / 2));
+    border-bottom: 1px solid var(--frame-line);
+    background: #f5f1eb;
+}
+
+.bio-brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.bio-brand img {
+    width: 150px;
+    height: 76px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(70%) sepia(25%) saturate(600%) hue-rotate(5deg) brightness(92%) contrast(88%);
+}
+
+.bio-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #9c7137;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bio-back-link span {
+    transform: rotate(225deg);
+}
+
+.bio-back-link:hover span {
+    transform: translateX(-3px) rotate(225deg);
+}
+
+.bio-main {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.bio-profile {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 8vw, 108px);
+    padding: 76px 0 96px;
+}
+
+.bio-photo {
+    position: relative;
+    aspect-ratio: 0.78;
+}
+
+.bio-photo::before {
+    position: absolute;
+    inset: -14px 14px 14px -14px;
+    border: 1px solid var(--frame-line);
+    content: "";
+    pointer-events: none;
+}
+
+.bio-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.bio-copy {
+    max-width: 660px;
+}
+
+.bio-eyebrow {
+    margin: 0 0 14px;
+    color: #9c7137;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+.bio-copy h1 {
+    margin: 0;
+    color: #9c7137;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.bio-credentials {
+    margin: 18px 0 28px;
+    color: #203f56;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.bio-copy > p:not(.bio-eyebrow, .bio-credentials) {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.bio-contact {
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .bio-header {
+        min-height: 84px;
+        padding: 8px 20px;
+    }
+
+    .bio-brand img {
+        width: 120px;
+        height: 64px;
+    }
+
+    .bio-back-link {
+        font-size: 13px;
+    }
+
+    .bio-main {
+        width: min(100% - 40px, 520px);
+    }
+
+    .bio-profile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+        padding: 48px 0 64px;
+    }
+
+    .bio-photo {
+        width: min(100%, 330px);
+        margin: 0 auto;
+    }
+
+    .bio-copy h1 {
+        font-size: clamp(46px, 12vw, 62px);
+    }
+}
+
 @media (max-width: 900px) {
     .header {
         height: 100px;
@@ -1034,17 +1225,21 @@ body {
 
     .menu-toggle span {
         width: 24px;
-        height: 1.5px;
-        background: #c5a467;
-        transition: transform 180ms ease;
+        height: 2px;
+        background: #ffffff;
+        transition: transform 180ms ease, opacity 180ms ease;
     }
 
     .menu-toggle[aria-expanded="true"] span:first-child {
-        transform: translateY(4.75px) rotate(45deg);
+        transform: translateY(9.5px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
     }
 
     .menu-toggle[aria-expanded="true"] span:last-child {
-        transform: translateY(-4.75px) rotate(-45deg);
+        transform: translateY(-9.5px) rotate(-45deg);
     }
 
     .nav {
@@ -1069,8 +1264,12 @@ body {
     }
 
     .nav a {
-        color: #3d3527;
+        color: #ffffff;
         font-size: 16px;
+    }
+
+    .nav a::after {
+        display: none;
     }
 
     .hero-content {
@@ -1163,6 +1362,12 @@ body {
 @media (max-width: 600px) {
     .hero {
         background-position: 50% center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 
     .header {
